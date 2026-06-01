@@ -1,0 +1,109 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date:    06:16:05 05/25/2026 
+-- Design Name: 
+-- Module Name:    BIT_COUNTER - Behavioral 
+-- Project Name: 
+-- Target Devices: 
+-- Tool versions: 
+-- Description: 
+--
+-- Dependencies: 
+--
+-- Revision: 
+-- Revision 0.01 - File Created
+-- Additional Comments: 
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity BIT_COUNTER is
+    Port ( T : in  STD_LOGIC;
+           CLK : in  STD_LOGIC;
+           CLR : in  STD_LOGIC;
+           Q3 : inout  STD_LOGIC;
+		      Q0 : INOUT  std_logic;
+			Q1 : INOUT  std_logic;
+			Q2 : INOUT  std_logic;
+
+           QBAR : out  STD_LOGIC);
+end BIT_COUNTER;
+
+architecture Behavioral of BIT_COUNTER is
+
+COMPONENT AND1
+    PORT (A: IN STD_LOGIC;
+	       B:IN STD_LOGIC;
+			 C: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT AND2
+    PORT (A: IN STD_LOGIC;
+	       B:IN STD_LOGIC;
+			 C: OUT STD_LOGIC);
+END COMPONENT;
+
+
+COMPONENT AND3
+    PORT (A: IN STD_LOGIC;
+	       B:IN STD_LOGIC;
+			 C: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT TF1
+    PORT (T: IN STD_LOGIC;
+	       CLK:IN STD_LOGIC;
+			 CLR: IN STD_LOGIC;
+			 Q: OUT STD_LOGIC;
+			 QBAR: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT TF2
+    PORT (T: IN STD_LOGIC;
+	       CLK:IN STD_LOGIC;
+			 CLR: IN STD_LOGIC;
+			 Q: OUT STD_LOGIC;
+			 QBAR: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT TF3
+    PORT (T: IN STD_LOGIC;
+	       CLK:IN STD_LOGIC;
+			 CLR: IN STD_LOGIC;
+			 Q: OUT STD_LOGIC;
+			 QBAR: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT TF4
+    PORT (T: IN STD_LOGIC;
+	       CLK:IN STD_LOGIC;
+			 CLR: IN STD_LOGIC;
+			 Q: OUT STD_LOGIC;
+			 QBAR: OUT STD_LOGIC);
+END COMPONENT;
+
+SIGNAL Q01,Q11,Q21,T1,T2,T3:STD_LOGIC;
+
+begin
+C1: TF1 PORT MAP (T,CLK,CLR,Q0,Q01);
+
+C2: TF2 PORT MAP (T1,CLK,CLR,Q1,Q11);
+C3: TF3 PORT MAP (T2,CLK,CLR,Q2,Q21);
+C4: TF4 PORT MAP (T3,CLK,CLR,Q3,QBAR);
+C5: AND1 PORT MAP (T,Q0,T1);
+C6: AND2 PORT MAP (T1,Q1,T2);
+C7: AND3 PORT MAP (T2,Q2,T3);
+
+end Behavioral;

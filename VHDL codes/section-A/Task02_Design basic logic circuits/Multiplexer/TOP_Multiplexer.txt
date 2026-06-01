@@ -1,0 +1,75 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date:    09:26:46 05/31/2026 
+-- Design Name: 
+-- Module Name:    TOP_Multiplexer - Behavioral 
+-- Project Name: 
+-- Target Devices: 
+-- Tool versions: 
+-- Description: 
+--
+-- Dependencies: 
+--
+-- Revision: 
+-- Revision 0.01 - File Created
+-- Additional Comments: 
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity TOP_Multiplexer is
+    Port ( A : in  STD_LOGIC;
+           B : in  STD_LOGIC;
+           S : in  STD_LOGIC;
+           Y : out  STD_LOGIC);
+end TOP_Multiplexer;
+
+architecture Behavioral of TOP_Multiplexer is
+
+COMPONENT NAND_GATE1
+     PORT(A:IN STD_LOGIC;
+	       B:IN STD_LOGIC;
+          C:INOUT STD_LOGIC);
+END COMPONENT;			 
+
+COMPONENT NAND_GATE2
+     PORT(A:IN STD_LOGIC;
+	       B:IN STD_LOGIC;
+          C:INOUT STD_LOGIC);
+END COMPONENT;			 
+
+COMPONENT NAND_GATE3
+     PORT(A:IN STD_LOGIC;
+	       B:IN STD_LOGIC;
+          C:OUT STD_LOGIC);
+END COMPONENT;			 
+
+COMPONENT NOT_GATE
+     PORT(A:IN STD_LOGIC;
+	       B:INOUT STD_LOGIC);
+          
+END COMPONENT;			 
+
+SIGNAL S1,S2,S3: STD_LOGIC;
+
+begin
+
+C1: NAND_GATE1 PORT MAP (A,S,S1);
+C2: NAND_GATE2 PORT MAP (S2,B,S3);
+C3: NAND_GATE3 PORT MAP (S1,S3,Y);
+C4: NOT_GATE PORT MAP (S,S2);
+
+end Behavioral;
+

@@ -1,0 +1,81 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date:    12:42:42 05/23/2026 
+-- Design Name: 
+-- Module Name:    TOP_M - Behavioral 
+-- Project Name: 
+-- Target Devices: 
+-- Tool versions: 
+-- Description: 
+--
+-- Dependencies: 
+--
+-- Revision: 
+-- Revision 0.01 - File Created
+-- Additional Comments: 
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity TOP_M is
+    Port ( A : in  STD_LOGIC;
+           B : in  STD_LOGIC;
+           CIN : in  STD_LOGIC;
+           Z : out  STD_LOGIC;
+           COUT : out  STD_LOGIC);
+end TOP_M;
+
+architecture Behavioral of TOP_M is
+
+COMPONENT AND_GATE
+     PORT( A: IN STD_LOGIC;
+	         B: IN STD_LOGIC;
+				 C: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT AND_GATE1
+     PORT( A: IN STD_LOGIC;
+	         B: IN STD_LOGIC;
+				 C: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT OR_GATE
+     PORT( A: IN STD_LOGIC;
+	         B: IN STD_LOGIC;
+				 C: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT XOR_GATE
+     PORT( A: IN STD_LOGIC;
+	         B: IN STD_LOGIC;
+				 C: OUT STD_LOGIC);
+END COMPONENT;
+
+COMPONENT XOR_GATE1
+     PORT( A: IN STD_LOGIC;
+	         B: IN STD_LOGIC;
+				 C: OUT STD_LOGIC);
+END COMPONENT;
+
+SIGNAL P,G,I:STD_LOGIC;
+
+begin
+C1:AND_GATE PORT MAP (P,CIN,I);
+C2:AND_GATE1 PORT MAP (A,B,G);
+C3:XOR_GATE PORT MAP (A,B,P);
+C4:XOR_GATE1 PORT MAP (P,CIN,Z); --Z= sum
+C5:OR_GATE PORT MAP (I,G,COUT);
+
+end Behavioral;

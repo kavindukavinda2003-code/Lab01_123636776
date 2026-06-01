@@ -1,0 +1,78 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date:    12:16:58 05/23/2026 
+-- Design Name: 
+-- Module Name:    topM - Behavioral 
+-- Project Name: 
+-- Target Devices: 
+-- Tool versions: 
+-- Description: 
+--
+-- Dependencies: 
+--
+-- Revision: 
+-- Revision 0.01 - File Created
+-- Additional Comments: 
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity topM is
+    Port ( D : in  STD_LOGIC;
+           CLK : in  STD_LOGIC;
+           Q : inout  STD_LOGIC;
+           QBAR : inout  STD_LOGIC);
+end topM;
+
+architecture Behavioral of topM is
+
+component NOT_GATE
+     port(A : in STD_LOGIC;
+	       B : INOUT STD_LOGIC);
+	END COMPONENT;
+COMPONENT NAND_GATE1
+     PORT (A : IN STD_LOGIC;
+	        B : IN STD_LOGIC;
+			  C : INOUT STD_LOGIC);
+END COMPONENT;
+COMPONENT NAND_GATE2
+     PORT (A : IN STD_LOGIC;
+	        B : IN STD_LOGIC;
+			  C : INOUT STD_LOGIC);
+END COMPONENT;
+COMPONENT NAND_GATE3
+     PORT (A : IN STD_LOGIC;
+	        B : IN STD_LOGIC;
+			  C : INOUT STD_LOGIC);
+END COMPONENT;
+COMPONENT NAND_GATE4
+     PORT (A : IN STD_LOGIC;
+	        B : IN STD_LOGIC;
+			  C : INOUT STD_LOGIC);
+END COMPONENT;
+
+SIGNAL S1,S2,S3 :STD_LOGIC;
+
+
+
+begin
+C1:NAND_GATE1 PORT MAP (S1,CLK,S3);
+C2:NAND_GATE2 PORT MAP (D,CLK,S2);
+C3:NOT_GATE PORT MAP (D,S1);
+C4:NAND_GATE3 PORT MAP (S2,QBAR,Q);
+C5:NAND_GATE4 PORT MAP (S3,Q,QBAR);
+
+
+end Behavioral;

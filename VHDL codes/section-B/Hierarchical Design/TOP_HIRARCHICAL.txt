@@ -1,0 +1,102 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date:    14:17:07 05/25/2026 
+-- Design Name: 
+-- Module Name:    SYSTEM_TOP - Behavioral 
+-- Project Name: 
+-- Target Devices: 
+-- Tool versions: 
+-- Description: 
+--
+-- Dependencies: 
+--
+-- Revision: 
+-- Revision 0.01 - File Created
+-- Additional Comments: 
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity SYSTEM_TOP is
+    Port ( A : in  STD_LOGIC_VECTOR ( 7 DOWNTO 0);
+           B : in  STD_LOGIC_VECTOR ( 7 DOWNTO 0);
+           D : out  STD_LOGIC_VECTOR ( 7 DOWNTO 0);
+           C : out  STD_LOGIC_VECTOR ( 15 DOWNTO 0));
+end SYSTEM_TOP;
+
+architecture Behavioral of SYSTEM_TOP is
+
+COMPONENT ADD1
+     PORT ( A : in  STD_LOGIC_VECTOR ( 7 DOWNTO 0);
+           B : in  STD_LOGIC_VECTOR ( 7 DOWNTO 0);
+           D : out  STD_LOGIC_VECTOR ( 7 DOWNTO 0));
+END COMPONENT;
+
+COMPONENT ADD2
+     PORT ( D : out  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           B : in  STD_LOGIC_VECTOR (7 DOWNTO 0));
+			  
+END COMPONENT;
+
+COMPONENT COMP1 
+    Port ( A : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           B : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           C : out  STD_LOGIC);
+end COMPONENT;
+
+COMPONENT MULTIPLIER 
+    Port ( A : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           B : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           C : out  STD_LOGIC_VECTOR (15 DOWNTO 0));
+end COMPONENT;
+
+COMPONENT MUX1 
+    Port ( I1 : in  STD_LOGIC_VECTOR (15 DOWNTO 0);
+           I2 : in  STD_LOGIC_VECTOR (15 DOWNTO 0);
+           S : in  STD_LOGIC;
+           Y : out  STD_LOGIC_VECTOR (15 DOWNTO 0));
+end COMPONENT;
+
+COMPONENT MUX2 
+    Port ( I1 : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           I2 : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           S : in  STD_LOGIC;
+           Y : out  STD_LOGIC_VECTOR (7 DOWNTO 0));
+end COMPONENT;
+
+COMPONENT SUB 
+    Port ( A : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           C : out  STD_LOGIC_VECTOR (7 DOWNTO 0));
+end COMPONENT;
+SIGNAL S1:STD_LOGIC;
+
+SIGNAL I2: STD_LOGIC_VECTOR (15 DOWNTO 0);
+SIGNAL I3,I4,I1_8BIT  :  STD_LOGIC_VECTOR (7 DOWNTO 0);
+--SIGNAL X:STD_LOGIC_VECTOR (7 DOWNTO 0);
+--SIGNAL X1:STD_LOGIC_VECTOR (15 DOWNTO 0);
+SIGNAL I1_16BIT : STD_LOGIC_VECTOR(15 DOWNTO 0);
+begin
+I1_16BIT <= STD_LOGIC_VECTOR(resize(unsigned(I1_8BIT), 16));
+
+C1: COMP1 PORT MAP (A,B,S1);
+C2: ADD1 PORT MAP (A,B,I4);
+C3: ADD2 PORT MAP (I3,B);
+C4: MULTIPLIER PORT MAP (A,B,I2);
+C5: SUB PORT MAP (A,I1_8BIT);
+C6: MUX1 PORT MAP (I1_16BIT, I2, S1, C);
+C7:MUX2 PORT MAP (I3,I4,S1,D);
+
+end Behavioral;

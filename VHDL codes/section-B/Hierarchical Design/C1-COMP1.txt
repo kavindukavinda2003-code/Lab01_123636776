@@ -1,0 +1,57 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date:    13:07:38 05/25/2026 
+-- Design Name: 
+-- Module Name:    COMP1 - Behavioral 
+-- Project Name: 
+-- Target Devices: 
+-- Tool versions: 
+-- Description: 
+--
+-- Dependencies: 
+--
+-- Revision: 
+-- Revision 0.01 - File Created
+-- Additional Comments: 
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_ARITH.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity COMP1 is
+    Port ( A : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           B : in  STD_LOGIC_VECTOR (7 DOWNTO 0);
+           C : out  STD_LOGIC);
+end COMP1;
+
+architecture Behavioral of COMP1 is
+
+SIGNAL S1: STD_LOGIC:='0';
+
+begin
+PROCESS (A,B)
+     BEGIN 
+	    IF A<B THEN
+		   S1<= '0';
+			ELSE
+         S1<= '1';
+		 END IF;
+END PROCESS;
+
+C <= S1;
+
+end Behavioral;
+
